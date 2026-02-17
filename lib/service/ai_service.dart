@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:ai_demo_gemini/type/message.dart';
 import 'package:http/http.dart' as http;
 
 class AIService {
@@ -38,5 +39,16 @@ class AIService {
       print(data);
       throw Exception("Failed to get response");
     }
+  }
+
+  static Future<String> generateChatSummary(List<Message> messages) async {
+    /// important !!!!
+    final prompt = """
+        You are the conversation summary assistant. Please summarize the following chat in English, in no more than 250 characters:
+        
+        ${messages.map((m) => "${m.role}: ${m.text}").join("\n")}
+        """;
+
+    return await AIService.sendMessage(prompt);
   }
 }

@@ -1,3 +1,4 @@
+import 'package:ai_demo_gemini/pages/SummaryDemoPage.dart';
 import 'package:flutter/material.dart';
 import 'service/ai_service.dart';
 
@@ -50,6 +51,17 @@ class _ChatPageState extends State<ChatPage> {
             loading
                 ? const CircularProgressIndicator()
                 : Text(response),
+            loading ? Text("") : ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const SummaryDemoPage(),
+                  ),
+                );
+              },
+              child: const Text("AI总结"),
+            )
           ],
         ),
       ),
