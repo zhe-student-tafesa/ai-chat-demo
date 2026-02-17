@@ -1,0 +1,42 @@
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+
+class AIService {
+  static const API_KEY = "AQ.Ab     ******************      ZUx76w";
+
+  static Future<String> sendMessage(String message) async {
+    final url =
+        "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash-lite:streamGenerateContent?key=${API_KEY}";
+
+    final response = await http.post(
+      Uri.parse(url),
+      headers: {"Content-Type": "application/json"},
+      body: jsonEncode({
+        "contents": [
+          {
+            "role": "user",   // ✅
+            "parts": [
+              {"text": message}
+            ]
+          }
+        ]
+      }),
+    );
+
+    final data = jsonDecode(response.body);
+
+    if (response.statusCode == 200) {
+      print("data: ");
+      print(data);
+      final result = data
+          .map((resp) => resp["candidates"][0]["content"]["parts"][0]["text"])
+          .where((text) => text.trim().isNotEmpty && text.trim() != "**") // Ignore empty or placeholder spaces
+          .join(""); // Connect to form a complete answer
+
+      return result; // => " answer "
+    } else {
+      print(data);
+      throw Exception("Failed to get response");
+    }
+  }
+}
