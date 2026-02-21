@@ -7,7 +7,7 @@ class AIService {
 
   static Future<String> sendMessage(String message) async {
     final url =
-        "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash-lite:streamGenerateContent?key=${API_KEY}";
+        "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash-lite:generateContent?key=${API_KEY}";
 
     final response = await http.post(
       Uri.parse(url),
@@ -29,10 +29,7 @@ class AIService {
     if (response.statusCode == 200) {
       print("data: ");
       print(data);
-      final result = data
-          .map((resp) => resp["candidates"][0]["content"]["parts"][0]["text"])
-          .where((text) => text.trim().isNotEmpty && text.trim() != "**") // Ignore empty or placeholder spaces
-          .join(""); // Connect to form a complete answer
+      final result = data["candidates"][0]["content"]["parts"][0]["text"];
 
       return result; // => " answer "
     } else {

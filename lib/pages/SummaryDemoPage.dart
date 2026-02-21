@@ -5,9 +5,9 @@ import '../type/message.dart';
 
 List<Message> mockMessages = [
   Message(role: "user", text: "I've been under a lot of stress lately and haven't been sleeping well."),
-  Message(role: "assistant", text: "You can try exercising and reducing your caffeine intake."),
+  Message(role: "model", text: "You can try exercising and reducing your caffeine intake."),
   Message(role: "user", text: "What are some ways to relax?"),
-  Message(role: "assistant", text: "Meditation, deep breathing, and listening to light music are all effective."),
+  Message(role: "model", text: "Meditation, deep breathing, and listening to light music are all effective."),
 ];
 
 
